@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-miyu-bg: #0b2e2a;
+  --color-miyu-deep: #07211e;
+  --color-miyu-surface: #0f3833;
+  --color-miyu-gold: #d4af37;
+  --color-miyu-champagne: #c9a86a;
+  --color-miyu-crimson: #c1272d;
+  --color-miyu-ivory: #f7f4ec;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0b2e2a;
+    color: #f7f4ec;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Motifs vagues japonaises (Seigaiha) complètes, superposées et dorées fidèles au site de base MIYU */
+.miyu-waves-bg {
+  background-color: #0b2e2a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg stroke='%23c9a86a' stroke-opacity='0.16' stroke-width='1.1' fill='%230b2e2a'%3E%3Ccircle cx='40' cy='-20' r='40'/%3E%3Ccircle cx='40' cy='-20' r='31'/%3E%3Ccircle cx='40' cy='-20' r='22'/%3E%3Ccircle cx='40' cy='-20' r='13'/%3E%3Ccircle cx='0' cy='0' r='40'/%3E%3Ccircle cx='0' cy='0' r='31'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='0' cy='0' r='13'/%3E%3Ccircle cx='80' cy='0' r='40'/%3E%3Ccircle cx='80' cy='0' r='31'/%3E%3Ccircle cx='80' cy='0' r='22'/%3E%3Ccircle cx='80' cy='0' r='13'/%3E%3Ccircle cx='40' cy='20' r='40'/%3E%3Ccircle cx='40' cy='20' r='31'/%3E%3Ccircle cx='40' cy='20' r='22'/%3E%3Ccircle cx='40' cy='20' r='13'/%3E%3Ccircle cx='0' cy='40' r='40'/%3E%3Ccircle cx='0' cy='40' r='31'/%3E%3Ccircle cx='0' cy='40' r='22'/%3E%3Ccircle cx='0' cy='40' r='13'/%3E%3Ccircle cx='80' cy='40' r='40'/%3E%3Ccircle cx='80' cy='40' r='31'/%3E%3Ccircle cx='80' cy='40' r='22'/%3E%3Ccircle cx='80' cy='40' r='13'/%3E%3Ccircle cx='40' cy='60' r='40'/%3E%3Ccircle cx='40' cy='60' r='31'/%3E%3Ccircle cx='40' cy='60' r='22'/%3E%3Ccircle cx='40' cy='60' r='13'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 40px;
+}
+
+.miyu-waves-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg stroke='%23c9a86a' stroke-opacity='0.22' stroke-width='1.1' fill='%230b2e2a' fill-opacity='0.35'%3E%3Ccircle cx='40' cy='-20' r='40'/%3E%3Ccircle cx='40' cy='-20' r='31'/%3E%3Ccircle cx='40' cy='-20' r='22'/%3E%3Ccircle cx='40' cy='-20' r='13'/%3E%3Ccircle cx='0' cy='0' r='40'/%3E%3Ccircle cx='0' cy='0' r='31'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='0' cy='0' r='13'/%3E%3Ccircle cx='80' cy='0' r='40'/%3E%3Ccircle cx='80' cy='0' r='31'/%3E%3Ccircle cx='80' cy='0' r='22'/%3E%3Ccircle cx='80' cy='0' r='13'/%3E%3Ccircle cx='40' cy='20' r='40'/%3E%3Ccircle cx='40' cy='20' r='31'/%3E%3Ccircle cx='40' cy='20' r='22'/%3E%3Ccircle cx='40' cy='20' r='13'/%3E%3Ccircle cx='0' cy='40' r='40'/%3E%3Ccircle cx='0' cy='40' r='31'/%3E%3Ccircle cx='0' cy='40' r='22'/%3E%3Ccircle cx='0' cy='40' r='13'/%3E%3Ccircle cx='80' cy='40' r='40'/%3E%3Ccircle cx='80' cy='40' r='31'/%3E%3Ccircle cx='80' cy='40' r='22'/%3E%3Ccircle cx='80' cy='40' r='13'/%3E%3Ccircle cx='40' cy='60' r='40'/%3E%3Ccircle cx='40' cy='60' r='31'/%3E%3Ccircle cx='40' cy='60' r='22'/%3E%3Ccircle cx='40' cy='60' r='13'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 40px;
+}
+
+.miyu-gold-btn {
+  background: linear-gradient(135deg, #c9a86a 0%, #e1c68d 100%);
+  color: #0b2e2a;
+}
+
+.miyu-gold-btn:hover {
+  background: linear-gradient(135deg, #d4af37 0%, #ebd39d 100%);
+}
+
+/* <!-- ANIMATION NOËL - À DÉSACTIVER APRÈS LE 27 DÉC --> */
+@keyframes miyu-snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(10px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-6px, 110vh, 0);
+  }
+}
+
+@keyframes miyu-garland-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes miyu-noel-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.028);
+    opacity: 0.94;
+  }
+}
+
+.miyu-snow-flake {
+  animation-name: miyu-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.miyu-garland-dot {
+  animation: miyu-garland-twinkle 2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.miyu-noel-pulse {
+  animation: miyu-noel-pulse 2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miyu-snow-flake,
+  .miyu-garland-dot,
+  .miyu-noel-pulse {
+    animation: none !important;
+  }
+}
+
