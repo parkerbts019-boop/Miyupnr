@@ -17,7 +17,7 @@ export const MIYU_CONFIG = {
   instagramHandle: '@miyu_pnr',
   instagramUrl: 'https://www.instagram.com/miyu_pnr/',
   hashtags: '#MIYU #miyuexperience #pointenoire',
-  loyaltyUrl: 'https://cartedefidelitemiyu.netlify.app/',
+  loyaltyUrl: 'https://miyucartedefidelite.vercel.app/',
   christmasBannerText:
     '🎄 SPECIAL CHRISTMAS 25 & 26 DÉC - 45.000 F / personne - Kir Royal + Mimosa de bienvenue offerts - Réservez avant le 20 Déc',
   // Mettre 15000 si le tarif est confirmé ; laisser null pour afficher "Plat Signature - Demandez le prix sur WhatsApp"
