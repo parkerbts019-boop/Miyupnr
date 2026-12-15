@@ -1,8 +1,20 @@
 import { MIYU_CONFIG, formatFcfaDots } from '../config/miyuConfig';
 
+export type VisualVariant =
+  | 'dining'
+  | 'sushi'
+  | 'wok'
+  | 'grill'
+  | 'cocktail'
+  | 'rooftop'
+  | 'party'
+  | 'brunch';
+
 export interface PhotoCrop {
   src: string;
   alt: string;
+  caption?: string;
+  visualVariant?: VisualVariant;
   objectPosition?: string;
   scaleClass?: string;
 }
@@ -52,10 +64,10 @@ export interface EventCardData {
 }
 
 export const HERO_PHOTO: PhotoCrop = {
-  src: '',
+  src: '/src/assets/images/boeuf_curry_rouge_1797338405895.jpg',
   alt: 'Bœuf au Curry Rouge Thaïlandais avec Riz Blanc servi sur table en marbre chez MIYU Pointe-Noire',
   objectPosition: '50% 50%',
-  scaleClass: 'scale-[1.03]',
+  scaleClass: 'scale-[1.02]',
 };
 
 export const SPACES_DATA: SpaceCardData[] = [
@@ -67,10 +79,10 @@ export const SPACES_DATA: SpaceCardData[] = [
     buttonLabel: 'Voir le Menu',
     target: 'menu',
     photo: {
-      src: '',
-      alt: 'Poisson Spécial à la Congolaise avec sauce dorée chez MIYU',
-      objectPosition: '50% 51%',
-      scaleClass: 'scale-[1.04]',
+      src: '/src/assets/images/poisson_special_congolaise_1797338406030.jpg',
+      alt: 'Poisson Spécial à la Congolaise avec sauce tomate oignon, plantain doré et riz blanc',
+      objectPosition: '50% 50%',
+      scaleClass: 'scale-[1.02]',
     },
   },
   {
@@ -83,6 +95,8 @@ export const SPACES_DATA: SpaceCardData[] = [
     photo: {
       src: '',
       alt: 'Comptoir du Lounge Bar MIYU en vert émeraude et lumière dorée',
+      caption: 'Cocktails signature & carte des vins',
+      visualVariant: 'cocktail',
       objectPosition: '50% 50%',
       scaleClass: 'scale-[1.04]',
     },
@@ -97,6 +111,8 @@ export const SPACES_DATA: SpaceCardData[] = [
     photo: {
       src: '',
       alt: 'Rooftop MIYU Pointe-Noire — Soirées, afterworks, Tropik, Noël et Brunch',
+      caption: 'Rooftop panoramique · Soirées & Afterworks',
+      visualVariant: 'rooftop',
       objectPosition: '50% 50%',
       scaleClass: '',
     },
@@ -112,6 +128,8 @@ export const LOUNGE_BAR_SHOWCASE: CocktailPreviewItem[] = [
     photo: {
       src: '',
       alt: 'Cocktail St-Germain servi avec menthe fraîche et concombre chez MIYU',
+      caption: 'Cocktail St-Germain · Fleur de sureau & bulles',
+      visualVariant: 'cocktail',
       objectPosition: '50% 52%',
       scaleClass: 'scale-[1.04]',
     },
@@ -124,6 +142,8 @@ export const LOUNGE_BAR_SHOWCASE: CocktailPreviewItem[] = [
     photo: {
       src: '',
       alt: 'Cocktail Mai Tai garni de citron déshydraté et menthe chez MIYU',
+      caption: 'Mai Tai & Classiques sur mesure',
+      visualVariant: 'cocktail',
       objectPosition: '50% 53%',
       scaleClass: 'scale-[1.04]',
     },
@@ -136,6 +156,8 @@ export const LOUNGE_BAR_SHOWCASE: CocktailPreviewItem[] = [
     photo: {
       src: '',
       alt: 'Cocktail Ocean Cider au Lounge Bar MIYU',
+      caption: 'Ocean Cider & Vins sélectionnés',
+      visualVariant: 'brunch',
       objectPosition: '50% 49%',
       scaleClass: 'scale-[1.04]',
     },
@@ -156,7 +178,9 @@ export const MENU_ITEMS: MenuItem[] = [
     ctaLabel: 'JE GOÛTE POUR 12.000 M',
     photo: {
       src: '',
-      alt: 'Assiette verte MIYU servie sur table en marbre',
+      alt: 'Edamame à la Truffe & Parmesan servis sur table en marbre',
+      caption: 'Edamame Truffe & Parmesan',
+      visualVariant: 'dining',
       objectPosition: '50% 53%',
       scaleClass: 'scale-[1.04]',
     },
@@ -173,10 +197,10 @@ export const MENU_ITEMS: MenuItem[] = [
       : 'Plat Signature - Demandez le prix sur WhatsApp',
     description: 'Notre plat le plus aimé. Le préféré des familles.',
     photo: {
-      src: '',
-      alt: 'Bœuf au Curry Rouge Thaïlandais avec Riz Blanc chez MIYU',
+      src: '/src/assets/images/boeuf_curry_rouge_1797338405895.jpg',
+      alt: 'Bœuf au Curry Rouge Thaïlandais crémeux avec bol de riz blanc parfumé',
       objectPosition: '50% 50%',
-      scaleClass: 'scale-[1.04]',
+      scaleClass: 'scale-[1.02]',
     },
   },
   {
@@ -188,7 +212,9 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Saumon saisi, furikake, crème de sésame, edamame (6 pcs).',
     photo: {
       src: '',
-      alt: 'Cuisine japonaise de précision servie chez MIYU Pointe-Noire',
+      alt: 'Tataki de saumon saisi au furikake et crème de sésame',
+      caption: 'Tataki de Saumon · 6 pièces',
+      visualVariant: 'sushi',
       objectPosition: '50% 60%',
       scaleClass: 'scale-[1.04]',
     },
@@ -203,7 +229,9 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Nouilles de riz sautées, sauce tamarin, poulet...',
     photo: {
       src: '',
-      alt: 'Table pan-asiatique MIYU — curry thaïlandais et sautés maison',
+      alt: 'Pad Thaï aux nouilles sautées au wok et sauce tamarin',
+      caption: 'Wok Pad Thaï · Sauce tamarin',
+      visualVariant: 'wok',
       objectPosition: '50% 56%',
       scaleClass: 'scale-[1.04]',
     },
@@ -217,7 +245,9 @@ export const MENU_ITEMS: MenuItem[] = [
     description: "Crevette tempura, mayo truffe, avocat, tobiko, feuille d'or 24k (8 pcs).",
     photo: {
       src: '',
-      alt: 'Création croustillante du Chef garnie de tobiko et caviar fumant chez MIYU',
+      alt: 'Rouleau croustillant du Chef MYO à la feuille d’or 24k',
+      caption: 'Création Sushi · Feuille d’or 24k',
+      visualVariant: 'sushi',
       objectPosition: '50% 55%',
       scaleClass: 'scale-[1.04]',
     },
@@ -233,6 +263,8 @@ export const MENU_ITEMS: MenuItem[] = [
     photo: {
       src: '',
       alt: 'Robata Yaki Prawns grillées sur brasero japonais chez MIYU',
+      caption: 'Grillade Robata · Yuzu Kosho',
+      visualVariant: 'grill',
       objectPosition: '50% 45%',
       scaleClass: 'scale-[1.04]',
     },
@@ -246,7 +278,9 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Makis au saumon et avocat, sésame noir, gingembre, wasabi.',
     photo: {
       src: '',
-      alt: 'Salmon & Avocado Maki servis sur planche en bois MIYU avec gingembre et wasabi',
+      alt: 'Salmon & Avocado Maki servis avec gingembre et wasabi',
+      caption: 'Makis Saumon & Avocat · Sésame noir',
+      visualVariant: 'sushi',
       objectPosition: '50% 56%',
       scaleClass: 'scale-[1.04]',
     },
@@ -264,10 +298,10 @@ export const MENU_ITEMS: MenuItem[] = [
       "Soit seulement 16.250 M par personne si vous êtes 4. C'est moins cher qu'un plat seul à 22.000 M, et vous goûtez à tout. Venez en famille, on s'occupe de tout. Un seul prix pour toute la famille.",
     ctaLabel: 'JE RÉSERVE POUR MA FAMILLE',
     photo: {
-      src: '',
-      alt: 'Plateau Arc-en-Ciel MIYU de 30 pièces de sushis, sashimis et makis',
-      objectPosition: '50% 56%',
-      scaleClass: 'scale-[1.04]',
+      src: '/src/assets/images/plateau_arc_en_ciel_1797338406074.jpg',
+      alt: 'Grand plateau noir avec 30 pièces de sushis, sashimis et makis colorés au saumon, thon et avocat',
+      objectPosition: '50% 50%',
+      scaleClass: 'scale-[1.02]',
     },
   },
 
@@ -280,10 +314,10 @@ export const MENU_ITEMS: MenuItem[] = [
     priceLabel: 'Sur demande WhatsApp',
     description: 'Pour les heures creuses 15h-17h, venez goûter.',
     photo: {
-      src: '',
-      alt: 'Grillade japonaise fumante sur brasero chez MIYU',
-      objectPosition: '50% 56%',
-      scaleClass: 'scale-[1.04]',
+      src: '/src/assets/images/brochettes_poulet_teriyaki_1797338405585.jpg',
+      alt: 'Brochettes de poulet teriyaki grillées caramélisées aux graines de sésame',
+      objectPosition: '50% 50%',
+      scaleClass: 'scale-[1.02]',
     },
   },
   {
@@ -295,7 +329,9 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Pour les heures creuses 15h-17h, venez goûter.',
     photo: {
       src: '',
-      alt: 'Assiette gourmande et légumes sautés MIYU pour les heures creuses',
+      alt: 'Bol de nouilles sautées au poulet et légumes colorés avec baguettes',
+      caption: 'Nouilles Sautées au Poulet & Légumes',
+      visualVariant: 'wok',
       objectPosition: '50% 49%',
       scaleClass: 'scale-[1.04]',
     },
@@ -303,10 +339,10 @@ export const MENU_ITEMS: MenuItem[] = [
 ];
 
 export const CORPORATE_LUNCH_PHOTO: PhotoCrop = {
-  src: '',
-  alt: 'MIYU Corporate Lunch Box gastronomique avec légumes sautés et sauces maison',
-  objectPosition: '50% 49%',
-  scaleClass: 'scale-[1.04]',
+  src: '/src/assets/images/corporate_lunch_box_1797338404924.jpg',
+  alt: 'Corporate Lunch Box noire élégante avec riz, poulet teriyaki, légumes et sushis',
+  objectPosition: '50% 50%',
+  scaleClass: 'scale-[1.02]',
 };
 
 export const EVENTS_DATA: EventCardData[] = [
@@ -321,7 +357,9 @@ export const EVENTS_DATA: EventCardData[] = [
     buttonLabel: 'JE RÉSERVE POUR TROPIK',
     photo: {
       src: '',
-      alt: 'Affiche officielle TROPIK x Zéro Heure Final Act — 11 Décembre dès 19h00 chez MIYU Pointe-Noire',
+      alt: 'Soirée TROPIK x Zéro Heure Final Act — 11 Décembre dès 19h00 sur le Rooftop MIYU',
+      caption: '11 DÉC · TROPIK x ZÉRO HEURE',
+      visualVariant: 'party',
       objectPosition: '50% 10%',
       scaleClass: '',
     },
@@ -336,10 +374,10 @@ export const EVENTS_DATA: EventCardData[] = [
       'Kir Royal + Mimosa de bienvenue offerts avec chaque menu. Musique : Holiday Bells. Ambiance dorée, sapins dorés.',
     buttonLabel: 'JE RÉSERVE NOËL',
     photo: {
-      src: '',
-      alt: 'Special Christmas 25 & 26 Décembre 2026 chez MIYU Pointe-Noire',
-      objectPosition: '50% 48%',
-      scaleClass: 'scale-[1.03]',
+      src: '/src/assets/images/christmas_table_noel_1797338403700.jpg',
+      alt: 'Table de Noël festive chez MIYU avec bougies dorées et décor rouge et or',
+      objectPosition: '50% 50%',
+      scaleClass: 'scale-[1.02]',
     },
     actionType: 'christmas',
   },
@@ -353,6 +391,8 @@ export const EVENTS_DATA: EventCardData[] = [
     photo: {
       src: '',
       alt: 'Christmas & New Year Brunch Dimanche 27 Décembre 18h00 chez MIYU',
+      caption: '27 DÉC · Brunch du Soir 18h00',
+      visualVariant: 'brunch',
       objectPosition: '50% 48%',
       scaleClass: 'scale-[1.03]',
     },
@@ -361,12 +401,6 @@ export const EVENTS_DATA: EventCardData[] = [
 ];
 
 export const CHRISTMAS_DAY_SCHEDULE = [
-  {
-    time: '11h',
-    title: 'MIYU MIX',
-    description:
-      "Vous voulez rencontrer d'autres personnes ? Choisissez l'option MIYU MIX lors de la réservation. En option, jamais forcé.",
-  },
   {
     time: '13h',
     title: 'Mini-Chef MIYU',

@@ -322,8 +322,8 @@ export function ChristmasShowcaseSection({
           >
             <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
-              VOIR LA JOURNÉE COMPLÈTE DU 25 DÉC - MIYU MIX + MINI-CHEF +
-              SOIRÉE JAPON X CONGO
+              VOIR LA JOURNÉE COMPLÈTE DU 25 DÉC - MINI-CHEF + SOIRÉE JAPON X
+              CONGO
             </span>
             <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>

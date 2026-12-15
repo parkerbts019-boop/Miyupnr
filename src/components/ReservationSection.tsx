@@ -3,9 +3,6 @@ import { MessageCircle, Users } from 'lucide-react';
 import { buildWhatsAppUrl } from '../config/miyuConfig';
 
 export type ReservationType = 'Famille' | 'Amis' | 'Noël Ensemble';
-export type ReservationOption =
-  | 'Table privée'
-  | "Je veux tenter l'expérience MIYU MIX";
 
 interface ReservationSectionProps {
   presetType: ReservationType;
@@ -26,8 +23,6 @@ export function ReservationSection({
   const [time, setTime] = useState('19:30');
   const [guests, setGuests] = useState(2);
   const [visitType, setVisitType] = useState<ReservationType>(presetType);
-  const [seatingOption, setSeatingOption] =
-    useState<ReservationOption>('Table privée');
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
@@ -45,11 +40,9 @@ export function ReservationSection({
     selectedDate === 'Autre date'
       ? customDate.trim() || 'Autre date'
       : selectedDate;
-  const optionShort =
-    seatingOption === 'Table privée' ? 'Table privée' : 'MIYU MIX';
 
   const whatsappUrl = buildWhatsAppUrl(
-    `Bonjour MIYU, je veux réserver : Date : ${finalDate}, Heure : ${time}, Personnes : ${guests}, Type : ${visitType}, Option : ${optionShort}. Nom : ${cleanName}`
+    `Bonjour MIYU, je veux réserver : Date : ${finalDate}, Heure : ${time}, Personnes : ${guests}, Type : ${visitType}. Nom : ${cleanName}`
   );
 
   const handleReserveClick = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -238,34 +231,6 @@ export function ReservationSection({
               />
             </div>
           )}
-
-          {/* Choix Table privée vs MIYU MIX */}
-          <div className="mt-5">
-            <p className="text-xs font-medium text-[#F7F4EC]/85">
-              Choix de table
-            </p>
-            <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {(
-                [
-                  'Table privée',
-                  "Je veux tenter l'expérience MIYU MIX",
-                ] as const
-              ).map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => setSeatingOption(option)}
-                  className={`min-h-[44px] rounded-full px-5 py-2.5 text-left text-xs font-semibold leading-snug transition-colors sm:text-sm ${
-                    seatingOption === option
-                      ? 'miyu-gold-btn font-bold'
-                      : 'border border-[#C9A86A]/30 bg-[#07211E] text-[#F7F4EC]/85 hover:border-[#D4AF37]'
-                  }`}
-                >
-                  {option}
-                </button>
-              ))}
-            </div>
-          </div>
 
           {errorMsg && (
             <p className="mt-4 text-xs font-medium text-[#F3D79A]">{errorMsg}</p>

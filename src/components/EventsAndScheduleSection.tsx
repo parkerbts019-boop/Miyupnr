@@ -40,7 +40,7 @@ export function ChristmasDayScheduleSection({
           </button>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           {CHRISTMAS_DAY_SCHEDULE.map((slot) => (
             <div
               key={slot.time}
